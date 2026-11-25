@@ -33,13 +33,14 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-black dark:border-white bg-white/80 dark:bg-black/80 backdrop-blur-md">
+    //la classe no-print à l'élément racine du header garantit qu'il soit exclu du PDF
+    <header className="no-print sticky top-0 z-50 w-full border-b border-black dark:border-white bg-white/80 dark:bg-black/80 backdrop-blur-md">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6">
         
         {/* Logo avec favicon */}
         <Link href="/" className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-gray-900 dark:text-white">
           <Image
-            src="/favicon.ico"
+            src="/favicon.svg"
             alt={siteConfig.name}
             width={30}
             height={30}

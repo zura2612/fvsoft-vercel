@@ -1,6 +1,15 @@
 // app/contact/page.tsx
 import { Suspense } from "react";
 import ContactForm from "./contact-form";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: 'Contactez-moi | Développeur Web Next.js',
+  description: 'Une idée de projet web, d\'audit de performance ou d\'architecture Cloudflare ? Contactez François Vauchot (fvsoft1963).',
+  alternates: {
+    canonical: 'https://www.fvsoft1963.com/contact'
+  }
+};
 
 export default function ContactPage() {
   return (

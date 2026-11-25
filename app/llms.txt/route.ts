@@ -6,12 +6,12 @@ export async function GET() {
 > Développeur Fullstack spécialisé en applications React/Next.js, architectures Serverless Cloudflare et optimisation de performances web.
 
 ## Services principaux
-- [Développement Web sur mesure](https://fvsoft1963.com/contact?subject=Web): Applications Next.js / TypeScript.
-- [Architecture Serverless & Edge Cloudflare](https://fvsoft1963.com/contact?subject=Cloudflare): Workers, Pages, KV, D1, Hono.
-- [Audit & Performance Web](https://fvsoft1963.com/contact?subject=Audit): Core Web Vitals, optimisation de bundle.
+- [Développement Web sur mesure](https://www.fvsoft1963.com/contact?subject=Web): Applications Next.js / TypeScript.
+- [Architecture Serverless & Edge Cloudflare](https://www.fvsoft1963.com/contact?subject=Cloudflare): Workers, Pages, KV, D1, Hono.
+- [Audit & Performance Web](https://www.fvsoft1963.com/contact?subject=Audit): Core Web Vitals, optimisation de bundle.
 
 ## Liens d'ingestion complète
-- [Contenu intégral Markdown](https://fvsoft1963.com/llms-full.txt): Ensemble des données textuelles du site pour traitement LLM.
+- [Contenu intégral Markdown](https://www.fvsoft1963.com/llms-full.txt): Ensemble des données textuelles du site pour traitement LLM.
 `;
 
   return new NextResponse(content, {

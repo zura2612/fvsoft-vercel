@@ -10,7 +10,8 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full border-t border-gray-800 dark:border-white bg-gray-50 dark:bg-gray-950 text-gray-700 dark:text-gray-300">
+    //la classe no-print à l'élément racine du footer garantit qu'il soit exclu du PDF
+    <footer className="no-print w-full border-t border-gray-800 dark:border-white bg-gray-50 dark:bg-gray-950 text-gray-700 dark:text-gray-300">
       <div className="container mx-auto px-4 sm:px-6 py-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           

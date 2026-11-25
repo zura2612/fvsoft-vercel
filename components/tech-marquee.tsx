@@ -8,7 +8,8 @@ export default function TechMarquee() {
 
   return (
     <section className="group w-full overflow-hidden rounded-xl bg-white dark:bg-blue-200 py-3 border border-black select-none cursor-pointer">
-      <div className="flex w-max animate-marquee space-x-10">
+{/* motion-reduce:animate-none pour respecter les personnes souffrant de troubles vestibulaires */}
+      <div className="flex w-max animate-marquee motion-reduce:animate-none space-x-10">
         {duplicatedTechs.map((tech, index) => (
           <div
             key={`${tech.name}-${index}`}

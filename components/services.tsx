@@ -1,9 +1,9 @@
 // components/services.tsx
-"use client";
+//"use client"; (Server Component pur : aucun octet de JavaScript envoyé au client)
 
 import Link from "next/link";
 // MODIFICATION 1: Import de TargetAndTransition pour typer strictement les objets d'animation Framer Motion 13
-import { motion, Variants, TargetAndTransition } from "framer-motion";
+//import { motion, Variants, TargetAndTransition } from "framer-motion";
 import { Code2, Cpu, Gauge, ArrowRight } from "lucide-react";
 
 // ==========================================
@@ -32,7 +32,7 @@ const AURORA_COLORS = {
 
 // MODIFICATION 3: Animation des 4 blobs gérée directement en JS/Framer Motion (bypass la purge CSS Vercel).
 // Utilisation du type Record<string, TargetAndTransition> pour valider "easeInOut" auprès du type-checker TS de Framer Motion 13.
-const auroraBlobVariants: Record<string, TargetAndTransition> = {
+/*const auroraBlobVariants: Record<string, TargetAndTransition> = {
   blob1: {
     x: [0, "25vw", "-15vw", 0],
     y: [0, "20vh", "25vh", 0],
@@ -57,7 +57,7 @@ const auroraBlobVariants: Record<string, TargetAndTransition> = {
     scale: [1, 1.4, 1],
     transition: { duration: 15, repeat: Infinity, ease: "easeInOut" },
   },
-};
+};*/
 
 // MODIFICATION 4: Bruit SVG encodé en Data URI inline pour annuler toute dépendance envers globals.css
 const GRAIN_DATA_URI =
@@ -94,7 +94,7 @@ const services: Service[] = [
 // 3. VARIANTES FRAMER MOTION (CONTENU)
 // ==========================================
 
-const headerVariants: Variants = {
+/*const headerVariants: Variants = {
   hidden: { opacity: 0, y: -20 },
   visible: {
     opacity: 1,
@@ -119,7 +119,7 @@ const cardVariants: Variants = {
     scale: 1,
     transition: { duration: 0.5, ease: "easeOut" },
   },
-};
+};*/
 
 // ==========================================
 // 4. COMPOSANT PRINCIPAL
@@ -130,36 +130,32 @@ export default function Services() {
     // MODIFICATION 5: Fond blanc pur (bg-white) en mode clair pour maximiser le contraste visuel de l'Aurora
     <section className="relative overflow-hidden py-6 rounded-2xl bg-white dark:bg-[#0b0d17] border border-black dark:border-white transition-colors duration-300">
       
-      {/* MODIFICATION 6: Arrière-plan Aurora animé à 100% via Framer Motion */}
+      {/* MODIFICATION 6: Arrière-plan Aurora animé en pur CSS ( zéro JavaScript ) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
         {/* Blob Indigo */}
-        <motion.div
-          animate={auroraBlobVariants.blob1}
-          className="absolute rounded-full blur-[60px] dark:mix-blend-screen opacity-70 dark:opacity-60 w-[55vmax] h-[55vmax] -top-[15%] -left-[10%]"
+        <div
+          className="animate-aurora-1 absolute rounded-full blur-[60px] dark:mix-blend-screen opacity-70 dark:opacity-60 w-[55vmax] h-[55vmax] -top-[15%] -left-[10%]"
           style={{
             background: `radial-gradient(circle at 30% 30%, ${AURORA_COLORS.indigo}, transparent 70%)`,
           }}
         />
         {/* Blob Turquoise */}
-        <motion.div
-          animate={auroraBlobVariants.blob2}
-          className="absolute rounded-full blur-[60px] dark:mix-blend-screen opacity-70 dark:opacity-60 w-[45vmax] h-[45vmax] -bottom-[10%] -right-[5%]"
+        <div
+          className="animate-aurora-2 absolute rounded-full blur-[60px] dark:mix-blend-screen opacity-70 dark:opacity-60 w-[45vmax] h-[45vmax] -bottom-[10%] -right-[5%]"
           style={{
             background: `radial-gradient(circle at 60% 40%, ${AURORA_COLORS.turquoise}, transparent 70%)`,
           }}
         />
         {/* Blob Rose */}
-        <motion.div
-          animate={auroraBlobVariants.blob3}
-          className="absolute rounded-full blur-[60px] dark:mix-blend-screen opacity-70 dark:opacity-60 w-[38vmax] h-[38vmax] top-[30%] right-[10%]"
-          style={{
+        <div
+          className="animate-aurora-3 absolute rounded-full blur-[60px] dark:mix-blend-screen opacity-70 dark:opacity-60 w-[38vmax] h-[38vmax] top-[30%] right-[10%]"
+          style={{ 
             background: `radial-gradient(circle at 50% 50%, ${AURORA_COLORS.rose}, transparent 70%)`,
           }}
         />
         {/* Blob Ambre */}
-        <motion.div
-          animate={auroraBlobVariants.blob4}
-          className="absolute rounded-full blur-[60px] dark:mix-blend-screen opacity-70 dark:opacity-60 w-[30vmax] h-[30vmax] bottom-[15%] left-[20%]"
+        <div
+          className="animate-aurora-4 absolute rounded-full blur-[60px] dark:mix-blend-screen opacity-70 dark:opacity-60 w-[30vmax] h-[30vmax] bottom-[15%] left-[20%]"
           style={{
             background: `radial-gradient(circle at 50% 50%, ${AURORA_COLORS.ambre}, transparent 70%)`,
           }}
@@ -174,40 +170,29 @@ export default function Services() {
 
       {/* Contenu UI */}
       <div className="container relative z-10 mx-auto px-4 sm:px-6">
-        <motion.div
-          variants={headerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          className="max-w-2xl mx-auto text-center mb-8 md:mb-12"
-        >
+        {/*<motion.div variants={headerVariants} initial="hidden" whileInView="visible"  viewport={{ once: true, margin: "-50px" }}
+          className="max-w-2xl mx-auto text-center mb-8 md:mb-12" >*/}
+        {/* En-tête de section */}
+        <div className="max-w-2xl mx-auto text-center mb-8 md:mb-12">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 dark:text-white mb-4">
             Nos Services & Prestations
           </h2>
           <p className="text-sm sm:text-base font-bold text-blue-600 dark:text-blue-400">
             Des solutions logicielles adaptées aux exigences modernes du web et du Cloud.
           </p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6"
-        >
+        {/*<motion.div  variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }}
+          className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6" >*/}
+        {/* Grille des 3 cartes */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           {services.map((service) => {
             const Icon = service.icon;
             const targetUrl = `/contact?subject=${encodeURIComponent(service.title)}`;
 
             return (
-              <motion.div
-                key={service.id}
-                variants={cardVariants}
-                className="h-full"
-                transition={{ duration: 0.2 }}
-                whileHover={{ y: -10 }}
-              >
+              //<motion.div key={service.id} variants={cardVariants} className="h-full" transition={{ duration: 0.2 }} whileHover={{ y: -10 }}>
+              <div key={service.id} className="h-full transition-transform duration-200 hover:-translate-y-2">
                 {/* MODIFICATION 7: Arrière-plan des cartes en transparence légère (bg-white/85 & dark:bg-gray-900/85 + backdrop-blur-sm) pour laisser passer le fond lumineux */}
                 <Link
                   href={targetUrl}
@@ -244,10 +229,10 @@ export default function Services() {
                     </div>
                   </div>
                 </Link>
-              </motion.div>
+              </div>
             );
           })}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

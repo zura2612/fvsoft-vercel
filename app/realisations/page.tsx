@@ -3,8 +3,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { REALISATIONS } from "@/lib/data/realisations";
 import OrbitalGalleryLoader from "./orbital-gallery-loader";
+import type { Metadata } from "next";
 
 export const dynamic = "force-static";
+
+export const metadata: Metadata = {
+  title: 'Réalisations & Projets Web',
+  description: 'Découvrez les projets récents conçus par fvsoft1963 : applications Next.js, architectures Serverless et solutions sur mesure.',
+  alternates: {
+    canonical: 'https://www.fvsoft1963.com/realisations'
+  }
+};
 
 export default function RealisationsPage() {
   return (

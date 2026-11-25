@@ -1,9 +1,11 @@
-// app/page.tsx
+// fichier app/page.tsx
 import TechMarquee from "@/components/tech-marquee";
 import Hero from "@/components/hero";
 import Services from "@/components/services";
 //import WelcomeToast from "@/components/welcome-toast";
-import WelcomeModal from "@/components/welcome-modal";
+//import WelcomeModal from "@/components/welcome-modal";
+import dynamic from "next/dynamic";
+const WelcomeModal = dynamic(() => import("@/components/welcome-modal"));
 
 export default function HomePage() {
   return (

@@ -99,7 +99,7 @@ export default function WelcomeModal({ duration = 5 }: WelcomeModalProps) {
 
               <div className="pt-2 font-medium text-black dark:text-white">
                 Fermeture automatique dans{" "}
-                <span className="font-semibold text-blue-600 dark:text-blue-400">
+                <span className="font-semibold text-blue-900 dark:text-blue-400">
                   {timeLeft} s
                 </span>
               </div>
